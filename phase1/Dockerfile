@@ -1,4 +1,5 @@
-FROM swarm-phase0:local
+ARG BASE_IMAGE=swarm-phase0:local
+FROM ${BASE_IMAGE}
 USER root
 RUN mkdir -p /workspace/repo /opt/swarmbridge && chown -R node:node /workspace
 COPY src/swarmbridge/worker.py /opt/swarmbridge/worker.py

@@ -1,6 +1,6 @@
 {
   "name": "swarmbridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local isolated Codex and Gemini coding tasks with reviewed Git bundles.",
   "mcpServers": "./.mcp.json",
   "skills": "./skills"

@@ -18,7 +18,7 @@ Run `2f493c18a775460f` produced branch `codex/swarm-2f493c18a775460f` and HEAD `
 
 The final combined run passed **62 backend tests**. Both plugin tests and the skill quick validator also passed. The workflow skill is included in the package and validated.
 
-The local plugin was installed and enabled in the explicitly selected `C:/Users/VisMed/.codex` plugin configuration. Its cache is `plugins/cache/swarmbridge-local/swarmbridge/0.1.0`. This installation did not read or change existing provider-authentication stores. `phase1/check_installed.py` exercised the actual installed `launch.py`: initialization, discovery of all four MCP tools, and `swarm_status` for the completed proof run passed. **Codex must reload to discover the installed plugin; no automatic app restart occurred.**
+The local plugin was installed and enabled in the explicitly selected `<CODEX_HOME>` plugin configuration. Its historical cache is `plugins/cache/swarmbridge-local/swarmbridge/0.1.0`. This installation did not read or change existing provider-authentication stores. `phase1/check_installed.py` exercised the actual installed `launch.py`: initialization, discovery of all four MCP tools, and `swarm_status` for the completed proof run passed. **Codex must reload to discover the installed plugin; no automatic app restart occurred.**
 
 The package contains 24 files. ZIP SHA-256: `75b97e85d5e4601eea4cb9e4c90cc25f2b0ef58391f4f2979137cf1e97437509`.
 

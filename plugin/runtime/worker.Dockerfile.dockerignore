@@ -1,0 +1,7 @@
+*
+!server/
+!server/src/
+!server/src/swarmbridge/
+!server/src/swarmbridge/worker.py
+!runtime/
+!runtime/worker.Dockerfile

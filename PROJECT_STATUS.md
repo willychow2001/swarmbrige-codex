@@ -22,7 +22,7 @@ Final verified run: `2f493c18a775460f` passed. Codex implemented alpha, Gemini i
 
 Output: `codex/swarm-2f493c18a775460f`, HEAD `cd2a1394b9962b2048c6d3b5331523048ca6cfd9`, in the review bundle recorded by [live proof evidence](phase1/evidence/live-mcp-proof.json). No host merge or deployment occurred. At this checkpoint the loopback service persists idle with no active jobs or job containers. Use the status command above for later changes.
 
-Local plugin cache: `C:/Users/VisMed/.codex/plugins/cache/swarmbridge-local/swarmbridge/0.1.0`. Installation targeted local plugin configuration only; existing provider-authentication stores were not read or changed. The installed-launcher check is `phase1/check_installed.py`. The current status-display check reports the completed run and all profiles idle.
+Historical local plugin cache: `<CODEX_HOME>/plugins/cache/swarmbridge-local/swarmbridge/0.1.0`. Installation targeted local plugin configuration only; existing provider-authentication stores were not read or changed. The installed-launcher check is `phase1/check_installed.py`. The current status-display check reports the completed run and all profiles idle.
 
 ## Execution workflow
 

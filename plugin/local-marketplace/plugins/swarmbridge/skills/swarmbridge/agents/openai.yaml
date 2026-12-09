@@ -1,4 +1,0 @@
-interface:
-  display_name: "Swarmbridge"
-  short_description: "Run isolated parallel coding tasks and inspect reviews"
-  default_prompt: "Use Swarmbridge to run the requested repository task in isolated worker sandboxes, monitor progress and cross-provider reviews, and return the verified review bundle."

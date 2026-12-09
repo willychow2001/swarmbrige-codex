@@ -8,3 +8,6 @@ __pycache__/
 *.egg-info/
 dist/
 phase1/evidence/
+plugin/local-marketplace/
+local-config.json
+.release-work/

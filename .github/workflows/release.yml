@@ -1,0 +1,83 @@
+name: Verify and publish portable plugin
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install isolated test dependencies
+        shell: bash
+        run: |
+          python -m venv .ci-venv
+          if [ -f .ci-venv/Scripts/python.exe ]; then PY=.ci-venv/Scripts/python.exe; else PY=.ci-venv/bin/python; fi
+          "$PY" -m pip --isolated install --disable-pip-version-check -e . PyYAML==6.0.4
+      - name: Backend, setup, and package tests
+        shell: bash
+        run: |
+          if [ -f .ci-venv/Scripts/python.exe ]; then PY=.ci-venv/Scripts/python.exe; else PY=.ci-venv/bin/python; fi
+          "$PY" -m unittest discover -s tests -v
+          "$PY" -m unittest discover -s plugin -p 'test_*.py' -v
+          "$PY" plugin/check_tools.py
+      - name: Fresh extracted-package installation and MCP discovery
+        shell: bash
+        run: |
+          if [ -f .ci-venv/Scripts/python.exe ]; then PY=.ci-venv/Scripts/python.exe; else PY=.ci-venv/bin/python; fi
+          "$PY" plugin/package.py --output dist/swarmbridge-plugin-ci.zip
+          "$PY" scripts/smoke_portable.py --archive dist/swarmbridge-plugin-ci.zip
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build credential-free runtime images
+        run: |
+          docker build -t swarm-phase0:local plugin/runtime/base
+          docker build -f plugin/runtime/worker.Dockerfile -t swarmbridge-worker:local plugin
+      - name: Check unprivileged image without a network or login volume
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true --mount type=volume,dst=/workspace --entrypoint python3 swarmbridge-worker:local -c 'import os,pathlib; assert os.getuid()==1000; p=pathlib.Path("/workspace/release-probe"); p.write_text("ok"); p.unlink(); assert pathlib.Path("/opt/swarmbridge/worker.py").is_file()'
+
+  release:
+    needs: [tests, container]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Build and inspect deterministic release
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python plugin/package.py --output "dist/swarmbridge-plugin-${RELEASE_TAG#v}.zip" --sha256 dist/SHA256SUMS.txt
+          python scripts/check_release.py --archive "dist/swarmbridge-plugin-${RELEASE_TAG#v}.zip" --tag "$RELEASE_TAG"
+      - name: Publish Windows-first preview and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" "dist/swarmbridge-plugin-${RELEASE_TAG#v}.zip" dist/SHA256SUMS.txt --verify-tag --prerelease --title "Swarmbridge $RELEASE_TAG (preview)" --notes-file "docs/RELEASE_NOTES_${RELEASE_TAG}.md"

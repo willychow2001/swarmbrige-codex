@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import tempfile
@@ -24,7 +25,8 @@ def install(codex_home, marketplace):
     source = marketplace/'plugins'/'swarmbridge'
     regular_path(source,marketplace)
     manifest = json.loads((source/'plugin.json').read_text(encoding='utf-8'))
-    if manifest.get('name') != 'swarmbridge' or manifest.get('version') != '0.1.0':
+    version = manifest.get('version','')
+    if manifest.get('name') != 'swarmbridge' or not re.fullmatch(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?',version):
         raise RuntimeError('Unexpected plugin identity')
     checksums = json.loads((source/'SOURCE-SHA256.json').read_text(encoding='utf-8'))
     for name,digest in checksums.items():
@@ -43,7 +45,7 @@ def install(codex_home, marketplace):
     config = tomllib.loads(existing.decode('utf-8-sig'))
     if 'swarmbridge-local' in config.get('marketplaces',{}) or 'swarmbridge@swarmbridge-local' in config.get('plugins',{}):
         raise RuntimeError('Target plugin/marketplace configuration already exists; inspect deliberately')
-    target = codex_home/'plugins'/'cache'/'swarmbridge-local'/'swarmbridge'/'0.1.0'
+    target = codex_home/'plugins'/'cache'/'swarmbridge-local'/'swarmbridge'/version
     regular_path(target,codex_home)
     if target.exists():
         raise RuntimeError('Target plugin version already exists; refusing overwrite')
