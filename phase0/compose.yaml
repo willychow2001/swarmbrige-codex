@@ -1,0 +1,99 @@
+name: swarm-phase0
+services:
+  proxy: &proxy
+    image: swarm-phase0:local
+    build: .
+    user: proxy
+    environment:
+      HOME: /tmp
+    command: ["squid", "-N", "-f", "/etc/squid/squid.conf"]
+    networks: [restricted, outbound]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    healthcheck:
+      test: ["CMD", "curl", "--silent", "--show-error", "--max-time", "15", "--proxy", "http://127.0.0.1:3128", "--output", "/dev/null", "https://developers.openai.com"]
+      interval: 20s
+      timeout: 18s
+      retries: 3
+      start_period: 10s
+  worker: &worker
+    image: swarm-phase0:local
+    depends_on:
+      proxy:
+        condition: service_healthy
+    init: true
+    networks: [restricted]
+    environment:
+      HTTP_PROXY: http://proxy:3128
+      HTTPS_PROXY: http://proxy:3128
+      http_proxy: http://proxy:3128
+      https_proxy: http://proxy:3128
+      NO_PROXY: localhost,127.0.0.1
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    pids_limit: 128
+    mem_limit: 2g
+    cpus: 2
+    volumes: ["worker-home:/home/node"]
+  gemini-proxy:
+    <<: *proxy
+    profiles: [gemini]
+    networks: [gemini_restricted, outbound]
+  gemini:
+    <<: *worker
+    profiles: [gemini]
+    depends_on:
+      gemini-proxy:
+        condition: service_healthy
+    networks: [gemini_restricted]
+    environment:
+      HTTP_PROXY: http://gemini-proxy:3128
+      HTTPS_PROXY: http://gemini-proxy:3128
+      http_proxy: http://gemini-proxy:3128
+      https_proxy: http://gemini-proxy:3128
+      NO_PROXY: localhost,127.0.0.1
+    volumes: ["gemini-home:/home/node"]
+  coordinator-proxy:
+    <<: *proxy
+    profiles: [coordinator]
+    networks: [coordinator_restricted, outbound]
+  coordinator:
+    <<: *worker
+    profiles: [coordinator]
+    depends_on:
+      coordinator-proxy:
+        condition: service_healthy
+    networks: [coordinator_restricted]
+    environment:
+      HTTP_PROXY: http://coordinator-proxy:3128
+      HTTPS_PROXY: http://coordinator-proxy:3128
+      http_proxy: http://coordinator-proxy:3128
+      https_proxy: http://coordinator-proxy:3128
+      NO_PROXY: localhost,127.0.0.1
+    volumes: ["coordinator-home:/home/node"]
+  verifier-proxy:
+    <<: *proxy
+    profiles: [verify]
+    networks: [verification_restricted, outbound]
+networks:
+  restricted:
+    internal: true
+    enable_ipv6: false
+  outbound: {}
+  gemini_restricted:
+    internal: true
+    enable_ipv6: false
+  coordinator_restricted:
+    internal: true
+    enable_ipv6: false
+  verification_restricted:
+    internal: true
+    enable_ipv6: false
+volumes:
+  worker-home: {}
+  gemini-home: {}
+  coordinator-home: {}

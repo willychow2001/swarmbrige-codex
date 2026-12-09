@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "swarmbridge",
+  "version": "0.1.0",
+  "description": "Local isolated Codex and Gemini task orchestration with review bundles.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Swarmbridge",
+        "shortDescription": "Run isolated coding tasks and inspect reviewed results",
+        "longDescription": "Connect to a local supervised service for Codex and Gemini workers. Runtime credentials stay in dedicated Docker profiles. Results are reviewed Git bundles requiring a separate host merge.",
+        "capabilities": []
+      }
+    }
+  }
+}

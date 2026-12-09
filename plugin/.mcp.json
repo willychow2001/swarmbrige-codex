@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "swarmbridge": {
+      "command": "py",
+      "args": ["-3", "launch.py"],
+      "cwd": "./"
+    }
+  }
+}

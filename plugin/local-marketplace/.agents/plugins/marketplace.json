@@ -1,0 +1,20 @@
+{
+  "name": "swarmbridge-local",
+  "interface": {
+    "displayName": "Swarmbridge Local"
+  },
+  "plugins": [
+    {
+      "name": "swarmbridge",
+      "source": {
+        "source": "local",
+        "path": "./plugins/swarmbridge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!probe.py
+!live_codex.py
+!live_agy.py
+!refresh_codex.py
+!profile_lease.py
+!test_profile_lease.py
+!observe_gemini_renewal.py
+!dynamic_tool_probe.py
+!supervisor_outcome.py
+!test_supervisor_outcome.py
+!egress_matrix.py
+!read_codex_capacity.py
+!squid.conf
+!vendor/
+!vendor/agy-linux-amd64.json

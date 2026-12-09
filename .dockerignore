@@ -1,0 +1,6 @@
+*
+!src/
+!src/swarmbridge/
+!src/swarmbridge/worker.py
+!phase1/
+!phase1/Dockerfile
