@@ -1,4 +1,4 @@
-# Swarmbridge plugin — v0.1.1 preview
+# Swarmbridge plugin — v0.1.2 preview
 
 This Windows x64-first package exposes `swarm_start`, `swarm_status`, `swarm_events` and `swarm_control` through a local Python stdio MCP client. It includes Python source, explicit virtual-environment setup, Docker build contexts, and manual authentication helpers. It contains no provider credentials or preconfigured user runtime. The bundled agy binary targets Linux amd64; tested macOS/ARM support is not claimed.
 
@@ -7,7 +7,7 @@ This Windows x64-first package exposes `swarm_start`, `swarm_status`, `swarm_eve
 1. Install Python 3.11+, Git, Docker Desktop with Linux containers, and Node.js 22+. Install the pinned host login CLI with `npm install -g @openai/codex@0.173.0`. Use your own eligible Codex/Gemini subscriptions.
 2. From the extracted ZIP directory run `py -3 setup.py --configure --allowed-root 'C:/Projects' --runtime`. From a source checkout use `py -3 plugin/setup.py --configure --allowed-root 'C:/Projects' --runtime`. Replace the example allowed root with your repository parent directory.
 3. From the extracted directory run `py -3 onboard.py codex-coordinator`, `py -3 onboard.py codex-worker`, and `py -3 onboard.py gemini-worker` separately. Each Codex login uses a fresh private browser-OAuth home. Gemini login and telemetry-off consent are manual inside its dedicated container. Source checkouts use `plugin/onboard.py` instead.
-4. Register `https://github.com/willychow2001/swarmbrige-codex.git` using `codex plugin marketplace add https://github.com/willychow2001/swarmbrige-codex.git --ref v0.1.1`, then install with `codex plugin add swarmbridge@swarmbridge` and reload Codex. Before the preview tag exists, omit `--ref` for the changing `master` branch.
+4. Register `https://github.com/willychow2001/swarmbrige-codex.git` using `codex plugin marketplace add https://github.com/willychow2001/swarmbrige-codex.git --ref v0.1.2`, then install with `codex plugin add swarmbridge@swarmbridge` and reload Codex. Before the preview tag exists, omit `--ref` for the changing `master` branch.
 5. Confirm all four tools appear. Tool discovery is separate from model readiness; follow the [full Windows guide](https://github.com/willychow2001/swarmbrige-codex/blob/master/docs/INSTALL.md) before starting a task.
 
 Use normal browser OAuth, not device login. Never initialize a profile from desktop credentials or copy a refresh-token cache between profiles. Each concurrently active principal owns one independent profile. The two Codex sessions may use the same permitted account/subscription; they require separate fresh logins, not two paid accounts. Gemini requires your own eligible subscription. The default setup provisions a Codex coordinator, Codex worker, and Gemini worker; it does not provide three worker slots.
@@ -27,12 +27,12 @@ The configured defaults are `gpt-6.2-sol` and `gemini-4-neon-high`. Native disco
 From the repository root:
 
 ```powershell
-py -3 plugin/package.py --output dist/swarmbridge-plugin-0.1.1.zip --sha256 dist/SHA256SUMS.txt
+py -3 plugin/package.py --output dist/swarmbridge-plugin-0.1.2.zip --sha256 dist/SHA256SUMS.txt
 ```
 
 The allowlist includes manifests, setup/launcher/onboarding helpers, the packaged workflow skill, bundled Python source, and required Docker contexts. It excludes runtime state, credentials, local settings, logs, evidence, caches, Git history and candidate bundles. Build output must remain outside `plugin`. Publish only the verified ZIP and checksum, not a working directory containing development leftovers.
 
-Release assets: [ZIP](https://github.com/willychow2001/swarmbrige-codex/releases/download/v0.1.1/swarmbridge-plugin-0.1.1.zip) · [SHA-256](https://github.com/willychow2001/swarmbrige-codex/releases/download/v0.1.1/SHA256SUMS.txt). The canonical public marketplace/plugin reference is `swarmbridge@swarmbridge`. Generated local development marketplaces are a separate install source.
+Release assets: [ZIP](https://github.com/willychow2001/swarmbrige-codex/releases/download/v0.1.2/swarmbridge-plugin-0.1.2.zip) · [SHA-256](https://github.com/willychow2001/swarmbrige-codex/releases/download/v0.1.2/SHA256SUMS.txt). The canonical public marketplace/plugin reference is `swarmbridge@swarmbridge`. Generated local development marketplaces are a separate install source.
 
 The package includes the [Swarmbridge workflow skill](skills/swarmbridge/SKILL.md); no personal development skill collection is required. Runtime uses the local Python MCP/control service, native Codex 0.173.0 and agy 1.5.25 adapters, Docker/Squid and SQLite. See the [project dependency/reference guide](https://github.com/willychow2001/swarmbrige-codex#plugins-skills-and-runtime-components) for the distinction between runtime components, development-only workflows and inspiration.
 

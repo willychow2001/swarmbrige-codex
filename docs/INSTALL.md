@@ -1,4 +1,4 @@
-# Windows installation — v0.1.1 preview
+# Windows installation — v0.1.2 preview
 
 Use this guide for a fresh Windows x64 setup with Linux containers. The bundled agy binary is Linux amd64; macOS/ARM support has not been established. Plugin installation, Docker provisioning, provider login and a verified task are separate steps. The package is self-hosted; there is no hosted credential service. The existing system's live smoke test passed, but a fresh user's complete browser-login/onboarding journey is not yet a verified release claim.
 
@@ -14,7 +14,7 @@ The host install command uses Codex's normal plugin-management flow. That CLI ma
 
 ## 2. Download and provision the runtime
 
-1. Download the [plugin ZIP](https://github.com/willychow2001/swarmbrige-codex/releases/download/v0.1.1/swarmbridge-plugin-0.1.1.zip) and [checksum](https://github.com/willychow2001/swarmbrige-codex/releases/download/v0.1.1/SHA256SUMS.txt). Compare the checksum text with `Get-FileHash .\swarmbridge-plugin-0.1.1.zip -Algorithm SHA256`. Use the [v0.1.1 release page](https://github.com/willychow2001/swarmbrige-codex/releases/tag/v0.1.1) to inspect the preview status.
+1. Download the [plugin ZIP](https://github.com/willychow2001/swarmbrige-codex/releases/download/v0.1.2/swarmbridge-plugin-0.1.2.zip) and [checksum](https://github.com/willychow2001/swarmbrige-codex/releases/download/v0.1.2/SHA256SUMS.txt). Compare the checksum text with `Get-FileHash .\swarmbridge-plugin-0.1.2.zip -Algorithm SHA256`. Use the [v0.1.2 release page](https://github.com/willychow2001/swarmbrige-codex/releases/tag/v0.1.2) to inspect the preview status.
 2. Extract the archive into a stable directory and open PowerShell in the extracted directory containing `setup.py` and `onboard.py`.
 3. Preview the explicit setup: `py -3 setup.py --configure --allowed-root 'C:/Projects' --runtime --plan`. Replace the example root with your chosen directory.
 4. Apply it: `py -3 setup.py --configure --allowed-root 'C:/Projects' --runtime`. This installs an isolated virtual environment, saves service settings, builds the supplied Docker contexts, and starts the dedicated proxies. Bootstrap containers are created with `--no-recreate`; existing bootstrap profiles are preserved. Run setup while this runtime is idle because proxy services may be updated.
@@ -41,7 +41,7 @@ The Codex helper creates a fresh private login home per invocation and refuses t
 1. Register the versioned public marketplace:
 
    ```powershell
-   codex plugin marketplace add https://github.com/willychow2001/swarmbrige-codex.git --ref v0.1.1
+   codex plugin marketplace add https://github.com/willychow2001/swarmbrige-codex.git --ref v0.1.2
    ```
 
 2. Install the plugin:
@@ -86,4 +86,4 @@ Default task models can be configured deliberately, but runtime discovery must c
 
 The service is local and loopback-only. Do not expose its endpoints, bearer token, discovery file, provider caches or raw authentication logs. A completed run never merges, publishes or deploys automatically. The browser dashboard and broader crash/restart/failure matrix remain Phase 2 work.
 
-See [operator commands](../phase1/USAGE.md), [release notes](RELEASE_NOTES_v0.1.1.md), and [architecture](architecture.md). Project code and its bundled skill use the [MIT license](../LICENSE); third-party components retain their respective licenses.
+See [operator commands](../phase1/USAGE.md), [release notes](RELEASE_NOTES_v0.1.2.md), and [architecture](architecture.md). Project code and its bundled skill use the [MIT license](../LICENSE); third-party components retain their respective licenses.

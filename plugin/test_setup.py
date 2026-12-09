@@ -31,7 +31,9 @@ class PortableTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.base = Path(self.tmp.name)
+        # Windows runners may expose TEMP using an 8.3 alias (RUNNER~1).
+        # Production setup intentionally canonicalizes paths before saving them.
+        self.base = Path(self.tmp.name).resolve()
         self.data = self.base / 'data'
         self.env = patch.dict(os.environ, {'SWARMBRIDGE_PLUGIN_DATA': str(self.data)}, clear=False)
         self.env.start()

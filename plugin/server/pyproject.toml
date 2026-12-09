@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "swarmbridge"
-version = "0.1.1"
+version = "0.1.2"
 description = "Local Codex/Gemini sandbox orchestration and review"
 license = "MIT"
 requires-python = ">=3.11"
